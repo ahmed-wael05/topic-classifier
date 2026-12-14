@@ -1,4 +1,4 @@
 model,accuracy,precision_macro,recall_macro,f1_macro,train_seconds
-Naive Bayes,0.9116,0.9116,0.9116,0.9113,10.0
-Logistic Regression,0.9242,0.9241,0.9242,0.9241,47.2
-Linear SVM,0.928,0.9279,0.928,0.9279,14.5
+Naive Bayes,0.9116,0.9116,0.9116,0.9113,9.3
+Logistic Regression,0.9249,0.9247,0.9249,0.9247,48.9
+Linear SVM,0.9282,0.9281,0.9282,0.928,15.2

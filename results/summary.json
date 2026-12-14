@@ -6,7 +6,7 @@
       "precision_macro": 0.9062616251004495,
       "recall_macro": 0.9067105263157895,
       "f1_macro": 0.9063724636976332,
-      "train_seconds": 2.2
+      "train_seconds": 2.5
     },
     {
       "step": "1. + full dataset (120k)",
@@ -14,94 +14,94 @@
       "precision_macro": 0.9262110152087752,
       "recall_macro": 0.9263157894736842,
       "f1_macro": 0.9261588633700572,
-      "train_seconds": 16.1
+      "train_seconds": 17.1
     },
     {
       "step": "2. + light cleaning (keep stopwords/digits, no stem)",
-      "accuracy": 0.9285526315789474,
-      "precision_macro": 0.928408563340084,
-      "recall_macro": 0.9285526315789474,
-      "f1_macro": 0.9283777395900903,
-      "train_seconds": 16.4
+      "accuracy": 0.9284210526315789,
+      "precision_macro": 0.9282580543396659,
+      "recall_macro": 0.9284210526315789,
+      "f1_macro": 0.928246585251482,
+      "train_seconds": 17.9
     },
     {
       "step": "3. + tuned C=0.5",
-      "accuracy": 0.9280263157894737,
-      "precision_macro": 0.9279297130659682,
-      "recall_macro": 0.9280263157894738,
-      "f1_macro": 0.927854482132209,
-      "train_seconds": 14.9
+      "accuracy": 0.9281578947368421,
+      "precision_macro": 0.9280648842335629,
+      "recall_macro": 0.9281578947368421,
+      "f1_macro": 0.9279890080277099,
+      "train_seconds": 15.2
     },
     {
       "step": "4. + calibrated probabilities (FINAL model)",
-      "accuracy": 0.9236842105263158,
-      "precision_macro": 0.9235683244424293,
-      "recall_macro": 0.9236842105263159,
-      "f1_macro": 0.9235112443351429,
-      "train_seconds": 20.9
+      "accuracy": 0.9231578947368421,
+      "precision_macro": 0.9230379857600935,
+      "recall_macro": 0.9231578947368422,
+      "f1_macro": 0.9229847181567594,
+      "train_seconds": 22.0
     }
   ],
   "model_comparison": [
     {
       "model": "Naive Bayes",
       "accuracy": 0.911578947368421,
-      "precision_macro": 0.911558667266746,
+      "precision_macro": 0.9115530296806585,
       "recall_macro": 0.911578947368421,
-      "f1_macro": 0.9113295173087244,
-      "train_seconds": 10.0
+      "f1_macro": 0.9113276485001678,
+      "train_seconds": 9.3
     },
     {
       "model": "Logistic Regression",
-      "accuracy": 0.9242105263157895,
-      "precision_macro": 0.9240655150702435,
-      "recall_macro": 0.9242105263157895,
-      "f1_macro": 0.9240822475707725,
-      "train_seconds": 47.2
+      "accuracy": 0.9248684210526316,
+      "precision_macro": 0.9247338205465114,
+      "recall_macro": 0.9248684210526317,
+      "f1_macro": 0.9247459037416979,
+      "train_seconds": 48.9
     },
     {
       "model": "Linear SVM",
-      "accuracy": 0.9280263157894737,
-      "precision_macro": 0.9279297130659682,
-      "recall_macro": 0.9280263157894738,
-      "f1_macro": 0.927854482132209,
-      "train_seconds": 14.5
+      "accuracy": 0.9281578947368421,
+      "precision_macro": 0.9280648842335629,
+      "recall_macro": 0.9281578947368421,
+      "f1_macro": 0.9279890080277099,
+      "train_seconds": 15.2
     }
   ],
   "best_C": 0.5,
   "learning_curve": [
     [
       1000,
-      0.8368421052631579
+      0.8361842105263158
     ],
     [
       5000,
-      0.8792105263157894
+      0.878421052631579
     ],
     [
       20000,
-      0.905921052631579
+      0.9063157894736842
     ],
     [
       60000,
-      0.9197368421052632
+      0.9193421052631578
     ],
     [
       120000,
-      0.9280263157894737
+      0.9281578947368421
     ]
   ],
   "confusions": {
-    "business->sci/tech": 148,
-    "sci/tech->business": 101,
-    "world->business": 71,
+    "business->sci/tech": 150,
+    "sci/tech->business": 102,
+    "world->business": 72,
     "business->world": 53,
+    "sci/tech->world": 53,
     "world->sports": 52,
-    "sci/tech->world": 52,
-    "world->sci/tech": 46,
+    "world->sci/tech": 45,
     "sci/tech->sports": 17,
-    "sports->business": 12,
+    "sports->business": 13,
     "business->sports": 11,
-    "sports->world": 11,
+    "sports->world": 10,
     "sports->sci/tech": 6
   }
 }

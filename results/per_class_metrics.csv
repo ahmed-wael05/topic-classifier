@@ -1,6 +1,6 @@
 ,baseline,baseline,baseline,baseline,improved,improved,improved,improved
 ,precision,recall,f1,support,precision,recall,f1,support
-business,0.8797,0.8663,0.873,1900,0.9017,0.8884,0.895,1900
-sci/tech,0.8856,0.88,0.8828,1900,0.8964,0.9105,0.9034,1900
+business,0.8797,0.8663,0.873,1900,0.9002,0.8874,0.8937,1900
+sci/tech,0.8856,0.88,0.8828,1900,0.8958,0.9095,0.9026,1900
 sports,0.9437,0.9795,0.9613,1900,0.959,0.9847,0.9717,1900
 world,0.916,0.9011,0.9085,1900,0.9372,0.9111,0.9239,1900

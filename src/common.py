@@ -59,10 +59,6 @@ def preprocess_baseline(text):
 
 # ---------------- Improved preprocessing ----------------
 def preprocess_light(text):
-    """lowercase, keep digits/$/% info as tokens, keep every word (stop-words & negations carry signal).
-    The TF-IDF + linear model learns which words matter, so we do not throw information away."""
-    text = text.lower()
-    text = re.sub(r"https?://\S+|www\.\S+", " url ", text)
-    text = re.sub(r"\d+(\.\d+)?", lambda m: " <num> " if len(m.group()) > 4 else f" {m.group()} ", text)
-    text = re.sub(r"[^a-z0-9<>$%\s]", " ", text)
-    return re.sub(r"\s+", " ", text).strip()
+    """Light cleaning: lowercase, keep numbers and ALL words (stop-words and negations carry signal),
+    remove punctuation. TF-IDF + the linear model learn which words matter, so no information is thrown away."""
+    return re.sub(r"[^a-z0-9\s]", " ", text.lower())

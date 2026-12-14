@@ -1,6 +1,6 @@
 step,accuracy,precision_macro,recall_macro,f1_macro,train_seconds
-"0. Baseline (20k, stem+stopwords, LinearSVC)",0.9067,0.9063,0.9067,0.9064,2.2
-1. + full dataset (120k),0.9263,0.9262,0.9263,0.9262,16.1
-"2. + light cleaning (keep stopwords/digits, no stem)",0.9286,0.9284,0.9286,0.9284,16.4
-3. + tuned C=0.5,0.928,0.9279,0.928,0.9279,14.9
-4. + calibrated probabilities (FINAL model),0.9237,0.9236,0.9237,0.9235,20.9
+"0. Baseline (20k, stem+stopwords, LinearSVC)",0.9067,0.9063,0.9067,0.9064,2.5
+1. + full dataset (120k),0.9263,0.9262,0.9263,0.9262,17.1
+"2. + light cleaning (keep stopwords/digits, no stem)",0.9284,0.9283,0.9284,0.9282,17.9
+3. + tuned C=0.5,0.9282,0.9281,0.9282,0.928,15.2
+4. + calibrated probabilities (FINAL model),0.9232,0.923,0.9232,0.923,22.0

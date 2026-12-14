@@ -2,26 +2,26 @@ Loading AG News ...
   full train = 120,000 | test = 7,600 | baseline sample = 20,000
 
 == Step-by-step comparison (test set = 7,600 official articles) ==
-  0. Baseline (20k, stem+stopwords, LinearSVC)   acc=0.9067  P=0.9063  R=0.9067  F1=0.9064  (2.2s)
-  1. + full dataset (120k)                       acc=0.9263  P=0.9262  R=0.9263  F1=0.9262  (16.1s)
-  2. + light cleaning (keep stopwords/digits, no stem) acc=0.9286  P=0.9284  R=0.9286  F1=0.9284  (16.4s)
+  0. Baseline (20k, stem+stopwords, LinearSVC)   acc=0.9067  P=0.9063  R=0.9067  F1=0.9064  (2.5s)
+  1. + full dataset (120k)                       acc=0.9263  P=0.9262  R=0.9263  F1=0.9262  (17.1s)
+  2. + light cleaning (keep stopwords/digits, no stem) acc=0.9284  P=0.9283  R=0.9284  F1=0.9282  (17.9s)
 
 == Tuning C on a 10% validation split ==
-  C=0.1  val acc = 0.9247
-  C=0.3  val acc = 0.9299
-  C=0.5  val acc = 0.9306
-  C=1.0  val acc = 0.9295
-  C=2.0  val acc = 0.9285
+  C=0.1  val acc = 0.9246
+  C=0.3  val acc = 0.9293
+  C=0.5  val acc = 0.9303
+  C=1.0  val acc = 0.9289
+  C=2.0  val acc = 0.9288
   >>> best C = 0.5
-  3. + tuned C=0.5                               acc=0.9280  P=0.9279  R=0.9280  F1=0.9279  (14.9s)
+  3. + tuned C=0.5                               acc=0.9282  P=0.9281  R=0.9282  F1=0.9280  (15.2s)
 
 == Model comparison on the improved features ==
-  Naive Bayes                                    acc=0.9116  P=0.9116  R=0.9116  F1=0.9113  (10.0s)
+  Naive Bayes                                    acc=0.9116  P=0.9116  R=0.9116  F1=0.9113  (9.3s)
 /usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
   warnings.warn(depr_msg, FutureWarning)
-  Logistic Regression                            acc=0.9242  P=0.9241  R=0.9242  F1=0.9241  (47.2s)
-  Linear SVM                                     acc=0.9280  P=0.9279  R=0.9280  F1=0.9279  (14.5s)
-  4. + calibrated probabilities (FINAL model)    acc=0.9237  P=0.9236  R=0.9237  F1=0.9235  (20.9s)
+  Logistic Regression                            acc=0.9249  P=0.9247  R=0.9249  F1=0.9247  (48.9s)
+  Linear SVM                                     acc=0.9282  P=0.9281  R=0.9282  F1=0.9280  (15.2s)
+  4. + calibrated probabilities (FINAL model)    acc=0.9232  P=0.9230  R=0.9232  F1=0.9230  (22.0s)
 
 == Classification report: BASELINE ==
               precision    recall  f1-score   support
@@ -38,14 +38,14 @@ weighted avg     0.9063    0.9067    0.9064      7600
 == Classification report: IMPROVED (final) ==
               precision    recall  f1-score   support
 
-    business     0.9017    0.8884    0.8950      1900
-    sci/tech     0.8964    0.9105    0.9034      1900
+    business     0.9002    0.8874    0.8937      1900
+    sci/tech     0.8958    0.9095    0.9026      1900
       sports     0.9590    0.9847    0.9717      1900
        world     0.9372    0.9111    0.9239      1900
 
-    accuracy                         0.9237      7600
-   macro avg     0.9236    0.9237    0.9235      7600
-weighted avg     0.9236    0.9237    0.9235      7600
+    accuracy                         0.9232      7600
+   macro avg     0.9230    0.9232    0.9230      7600
+weighted avg     0.9230    0.9232    0.9230      7600
 
 /usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
   warnings.warn(
@@ -53,31 +53,27 @@ weighted avg     0.9236    0.9237    0.9235      7600
   warnings.warn(
 
 == Learning curve (training size vs test accuracy) ==
-  n=  1,000  acc=0.8368
-  n=  5,000  acc=0.8792
-  n= 20,000  acc=0.9059
-  n= 60,000  acc=0.9197
-  n=120,000  acc=0.9280
+  n=  1,000  acc=0.8362
+  n=  5,000  acc=0.8784
+  n= 20,000  acc=0.9063
+  n= 60,000  acc=0.9193
+  n=120,000  acc=0.9282
 
 == Most common confusions ==
 true      predicted
-business  sci/tech     148
-sci/tech  business     101
-world     business      71
+business  sci/tech     150
+sci/tech  business     102
+world     business      72
 business  world         53
+sci/tech  world         53
 world     sports        52
-sci/tech  world         52
 
 == Accuracy by confidence ==
               mean  count
 confidence               
-(0.0, 0.5]  0.4427    131
-(0.5, 0.7]  0.6466    631
-(0.7, 0.9]  0.8913   1610
-(0.9, 1.0]  0.9792   5228
+(0.0, 0.5]  0.4228    123
+(0.5, 0.7]  0.6385    639
+(0.7, 0.9]  0.8926   1620
+(0.9, 1.0]  0.9793   5218
 
 Done. Model saved to models/model.joblib, reports to results/
-
-real	4m16.445s
-user	6m9.087s
-sys	0m3.747s
