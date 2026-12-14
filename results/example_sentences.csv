@@ -1,0 +1,13 @@
+text,expected,baseline,baseline_conf,improved,improved_conf
+The president met foreign leaders to discuss the peace agreement and the ceasefire,world,world,78%,world,97%
+Thousands of protesters marched in the capital demanding that the government resign,world,world,74%,world,95%
+The striker scored a late goal and the fans went wild in the stadium,sports,sports,82%,sports,98%
+Egypt won the match 2-1 after a penalty in extra time,sports,sports,52%,sports,87%
+The central bank increased interest rates and the stock market dropped,business,business,91%,business,100%
+The company's profit grew 20 percent after the merger with a rival,business,business,80%,business,95%
+Apple released a new iPhone with an AI chip and a better camera,sci/tech,sci/tech,79%,sci/tech,98%
+Scientists built a robot that learns with a neural network,sci/tech,sci/tech,94%,sci/tech,99%
+"Python code on the server was hacked, the data leaked",sci/tech,sci/tech,74%,sci/tech,95%
+I like to eat pizza with my friends at home,out of scope,Uncertain / out of scope,36%,Uncertain / out of scope,82%
+My grandmother bakes the best cake on Fridays,out of scope,Uncertain / out of scope,31%,Uncertain / out of scope,37%
+Oil prices fell sharply as demand worries grew,business,business,85%,business,99%
